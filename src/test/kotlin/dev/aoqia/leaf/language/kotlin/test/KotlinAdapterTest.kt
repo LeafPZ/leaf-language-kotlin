@@ -72,8 +72,7 @@ class KotlinAdapterTest {
         LeafLoader.getInstance().objectShare.remove("leaf-language-kotlin:test")
 
         val modContainer = LeafLoader.getInstance().getModContainer("leaf-language-kotlin").get()
-        val entrypoint = KotlinAdapter()
-            .create(modContainer, value, ModInitializer::class.java)
+        val entrypoint = KotlinAdapter().create(modContainer, value, ModInitializer::class.java)
         entrypoint.onInitialize()
 
         assert(LeafLoader.getInstance().objectShare.get("leaf-language-kotlin:test") == "true")
