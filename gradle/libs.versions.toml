@@ -1,9 +1,9 @@
 [versions]
 
-leaf-loader = "2.0.0"
-leaf-loom = "1.1.0"
+leaf-loader = "2.0.3"
+leaf-loom = "1.1.2"
 spotless = "8.10.2"
-zomboid = "42.22.2"
+zomboid = "42.23.0"
 
 [libraries]
 

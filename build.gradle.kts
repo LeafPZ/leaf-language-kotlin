@@ -115,18 +115,16 @@ tasks.withType<KotlinCompile>().configureEach {
 }
 
 tasks.withType<ProcessResources> {
-    inputs.property("id", "leaf-${rootProject.name}")
-    inputs.property("version", "${version}+kotlin.${kotlinVersionText}")
-    inputs.property("url", projectUrl)
+    val props = mapOf(
+        "id" to "leaf-${rootProject.name}",
+        "version" to "${version}+kotlin.${kotlinVersionText}",
+        "url" to projectUrl.get(),
+    )
+
+    inputs.properties(props)
 
     filesMatching("leaf.mod.json") {
-        expand(
-            mapOf(
-                "id" to "leaf-${rootProject.name}",
-                "version" to "${version}+kotlin.${kotlinVersionText}",
-                "url" to projectUrl.get(),
-            )
-        )
+        expand(props)
     }
 }
 
@@ -137,7 +135,9 @@ tasks.withType<Sign>().configureEach {
 val jarTask = tasks.named<Jar>("jar") {
     val archivesName = project.base.archivesName.get()
     from("LICENSE") {
-        rename { "${it}_${archivesName}" }
+        metaInf {
+            rename { "${it}_${archivesName}" }
+        }
     }
 }
 
