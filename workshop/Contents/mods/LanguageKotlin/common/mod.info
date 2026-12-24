@@ -1,0 +1,8 @@
+name=Leaf Language Kotlin
+id=leaf-language-kotlin
+author=electrisoma
+description=The workshop mod for Leaf Language Kotlin, a Kotlin language adapter for Leaf. (forked from FabricMC/fabric).
+poster=poster.png
+icon=icon.png
+versionMin=42.0.0
+modversion=1.0.0

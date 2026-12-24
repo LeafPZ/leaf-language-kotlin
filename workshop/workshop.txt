@@ -1,0 +1,9 @@
+version=1
+id=idklmao
+title=Leaf Language Kotlin
+description=The workshop mod for Leaf Language Kotlin, a Kotlin language adapter for Leaf.
+description=
+description=This is updated manually every release, so if it isn't updated then create an issue on the [url=https://github.com/LeafPZ/leaf-language-kotlin]leaf-language-kotlin[/url] repository.
+description=The mod contains the leaf-language-kotlin Jar and bundles the standard Kotlin and Kotlinx libraries.
+tags=Build 42;Framework;Misc
+visibility=public
