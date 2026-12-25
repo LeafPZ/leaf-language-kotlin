@@ -132,10 +132,10 @@ tasks.withType<Sign>().configureEach {
     enabled = isCiBuild && !isSnapshot
 }
 
-val jarTask = tasks.named<Jar>("jar") {
+val jarTask = tasks.withType<Jar> {
     val archivesName = project.base.archivesName.get()
-    from("LICENSE") {
-        metaInf {
+    metaInf {
+        from("LICENSE") {
             rename { "${it}_${archivesName}" }
         }
     }
